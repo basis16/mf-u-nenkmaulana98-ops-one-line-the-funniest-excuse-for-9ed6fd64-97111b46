@@ -31,7 +31,12 @@ node main.ts
 ```
 
 This writes the excuse, followed by a newline, to `/output/entry.txt`
-(UTF-8, one line, well under the 200-character limit). No dependencies.
+(UTF-8, one line, well under the 200-character limit). No dependencies,
+no network access, and no randomness: the text is a fixed constant in
+`main.ts`, so every run produces byte-identical output and simply
+overwrites the previous `entry.txt`. The output directory is created
+recursively if it does not exist yet, so no manual setup is needed
+before the first run.
 
 ## Test it locally
 
@@ -41,12 +46,16 @@ To avoid touching `/output`, point `MAKEFUN_OUTPUT_DIR` at a scratch folder:
 mkdir -p /tmp/excuse-test
 MAKEFUN_OUTPUT_DIR=/tmp/excuse-test node main.ts
 cat /tmp/excuse-test/entry.txt
-wc -m /tmp/excuse-test/entry.txt
+wc -l -m -c /tmp/excuse-test/entry.txt
 ```
 
-Expected output: the single excuse line, and a character count of 110
-including the trailing newline (109 characters of text, within the
-1–200 character limit).
+Expected output: the single excuse line, then `1 110 110` from `wc` —
+exactly 1 line, 110 characters including the trailing newline (109
+characters of text, within the 1–200 character limit), and 110 bytes.
+Characters and bytes match because the line is plain ASCII, which is
+also valid UTF-8, so there is no encoding ambiguity for the checker.
+Re-running the command is safe and idempotent: the file is rewritten
+with the same 110 bytes every time, never appended to.
 
 ---
 
