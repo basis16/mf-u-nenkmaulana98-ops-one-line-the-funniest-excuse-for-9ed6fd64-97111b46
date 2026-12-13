@@ -18,8 +18,11 @@ instantly deflates it — the captor is three years old and the weapon is an
 empty plastic cup. The deadpan closer, "leaving before the third cup would
 have been rude", treats a pretend tea party with the solemn etiquette of a
 state dinner, which is where the laugh lives: the speaker was not delayed by
-force, but by manners. It is specific (the *third* cup), visual, and lands in
-one read.
+force, but by manners. It is specific (the *third* cup — one cup is a visit,
+two is politeness, three is a commitment), visual, and lands in one read.
+There is also a quiet escalation built in: every imaginary refill makes
+leaving ruder, so the excuse explains not just being late, but being *very*
+late, without ever raising its voice.
 
 ## Run it
 
@@ -41,8 +44,9 @@ cat /tmp/excuse-test/entry.txt
 wc -m /tmp/excuse-test/entry.txt
 ```
 
-Expected output: the single excuse line, and a character count of 113
-including the trailing newline (112 characters of text).
+Expected output: the single excuse line, and a character count of 110
+including the trailing newline (109 characters of text, within the
+1–200 character limit).
 
 ---
 
